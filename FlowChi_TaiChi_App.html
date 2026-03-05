@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>FlowChi — Learn Tai Chi in 7 Minutes</title>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600&family=Noto+Serif:wght@300;400;600&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --jade: #2D6A4F;
+  --jade-light: #52B788;
+  --gold: #D4A373;
+  --cream: #FFF8F0;
+  --ink: #1B263B;
+  --mist: #E9F5EC;
+  --cherry: #D62828;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'Noto Serif', serif;
+  background: linear-gradient(135deg, var(--cream) 0%, var(--mist) 100%);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+/* Header */
+.header {
+  background: linear-gradient(135deg, var(--jade) 0%, var(--jade-light) 100%);
+  padding: 1.5rem 2rem;
+  box-shadow: 0 4px 20px rgba(45,106,79,0.15);
+}
+.nav { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; }
+.logo { font-family: 'Crimson Pro', serif; font-size: 2rem; font-weight: 600; color: var(--cream); display: flex; align-items: center; gap: 0.5rem; }
+.nav-links { display: flex; gap: 2rem; align-items: center; }
+.nav-links a { color: var(--cream); text-decoration: none; font-size: 0.95rem; transition: all 0.3s; }
+.nav-links a:hover { color: var(--gold); transform: translateY(-2px); }
+.btn-upgrade { background: var(--gold); color: var(--ink); padding: 0.6rem 1.5rem; border-radius: 25px; font-weight: 600; border: none; cursor: pointer; transition: all 0.3s; }
+.btn-upgrade:hover { background: var(--cream); transform: scale(1.05); }
+
+/* Hero */
+.hero {
+  text-align: center;
+  padding: 4rem 2rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.hero h1 {
+  font-family: 'Crimson Pro', serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 300;
+  color: var(--jade);
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+.hero .highlight { font-weight: 600; color: var(--cherry); }
+.hero p {
+  font-size: 1.25rem;
+  color: var(--ink);
+  opacity: 0.8;
+  margin-bottom: 2rem;
+  line-height: 1.8;
+}
+.hero-cta {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.btn-primary {
+  background: var(--jade);
+  color: var(--cream);
+  padding: 1rem 2.5rem;
+  border-radius: 30px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 8px 25px rgba(45,106,79,0.3);
+}
+.btn-primary:hover {
+  background: var(--jade-light);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(45,106,79,0.4);
+}
+.btn-secondary {
+  background: transparent;
+  color: var(--jade);
+  padding: 1rem 2.5rem;
+  border-radius: 30px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border: 2px solid var(--jade);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.btn-secondary:hover {
+  background: var(--jade);
+  color: var(--cream);
+}
+
+/* Benefits */
+.benefits {
+  padding: 4rem 2rem;
+  background: white;
+}
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.benefit-card {
+  text-align: center;
+  padding: 2rem;
+  background: var(--mist);
+  border-radius: 20px;
+  transition: all 0.3s;
+  border: 2px solid transparent;
+}
+.benefit-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--jade-light);
+  box-shadow: 0 15px 40px rgba(45,106,79,0.15);
+}
+.benefit-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+.benefit-card h3 {
+  font-family: 'Crimson Pro', serif;
+  font-size: 1.4rem;
+  color: var(--jade);
+  margin-bottom: 0.8rem;
+}
+.benefit-card p {
+  font-size: 0.95rem;
+  color: var(--ink);
+  opacity: 0.7;
+  line-height: 1.6;
+}
+
+/* Exercises Section */
+.exercises {
+  padding: 4rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.section-title {
+  text-align: center;
+  font-family: 'Crimson Pro', serif;
+  font-size: 2.5rem;
+  color: var(--jade);
+  margin-bottom: 3rem;
+  font-weight: 300;
+}
+.exercise-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2rem;
+}
+.exercise-card {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  transition: all 0.4s;
+  cursor: pointer;
+  position: relative;
+}
+.exercise-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 50px rgba(45,106,79,0.2);
+}
+.exercise-thumb {
+  height: 200px;
+  background: linear-gradient(135deg, var(--jade), var(--jade-light));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 5rem;
+  position: relative;
+  overflow: hidden;
+}
+.exercise-thumb::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.2), transparent);
+}
+.lock-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 0.5rem;
+  color: white;
+  font-size: 3rem;
+  backdrop-filter: blur(4px);
+}
+.lock-text {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--gold);
+}
+.exercise-info {
+  padding: 1.5rem;
+}
+.exercise-title {
+  font-family: 'Crimson Pro', serif;
+  font-size: 1.4rem;
+  color: var(--jade);
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+.exercise-meta {
+  display: flex;
+  gap: 1.5rem;
+  font-size: 0.85rem;
+  color: var(--ink);
+  opacity: 0.6;
+  margin-bottom: 1rem;
+}
+.exercise-desc {
+  font-size: 0.95rem;
+  color: var(--ink);
+  opacity: 0.75;
+  line-height: 1.6;
+}
+.badge-free {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: var(--cherry);
+  color: white;
+  padding: 0.4rem 1rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  z-index: 10;
+}
+
+/* Pricing */
+.pricing {
+  padding: 4rem 2rem;
+  background: linear-gradient(135deg, var(--jade) 0%, var(--jade-light) 100%);
+  color: white;
+}
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  max-width: 1000px;
+  margin: 3rem auto 0;
+}
+.price-card {
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 25px;
+  padding: 2.5rem;
+  border: 2px solid rgba(255,255,255,0.2);
+  transition: all 0.3s;
+}
+.price-card:hover {
+  transform: scale(1.05);
+  border-color: var(--gold);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+.price-card.popular {
+  background: rgba(212,163,115,0.2);
+  border-color: var(--gold);
+  transform: scale(1.08);
+}
+.plan-name {
+  font-family: 'Crimson Pro', serif;
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+.plan-price {
+  font-size: 3rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+.plan-price span {
+  font-size: 1.2rem;
+  opacity: 0.7;
+}
+.plan-features {
+  list-style: none;
+  margin: 1.5rem 0;
+}
+.plan-features li {
+  padding: 0.6rem 0;
+  padding-left: 1.5rem;
+  position: relative;
+  font-size: 0.95rem;
+}
+.plan-features li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--gold);
+  font-weight: bold;
+}
+.btn-plan {
+  width: 100%;
+  padding: 1rem;
+  border-radius: 25px;
+  border: none;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-top: 1rem;
+}
+.btn-plan.primary {
+  background: var(--gold);
+  color: var(--ink);
+}
+.btn-plan.secondary {
+  background: transparent;
+  color: white;
+  border: 2px solid white;
+}
+.btn-plan:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* Video Player */
+.video-player {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.95);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 2rem;
+}
+.video-player.active {
+  display: flex;
+}
+.video-container {
+  background: white;
+  border-radius: 20px;
+  padding: 2rem;
+  max-width: 800px;
+  width: 100%;
+  position: relative;
+}
+.close-video {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: var(--cherry);
+  color: white;
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+}
+.close-video:hover {
+  transform: rotate(90deg);
+  background: var(--jade);
+}
+.video-content {
+  background: var(--mist);
+  border-radius: 15px;
+  padding: 3rem;
+  text-align: center;
+  margin-top: 2rem;
+}
+.video-content h3 {
+  font-family: 'Crimson Pro', serif;
+  font-size: 2rem;
+  color: var(--jade);
+  margin-bottom: 1.5rem;
+}
+.video-steps {
+  text-align: left;
+  max-width: 500px;
+  margin: 0 auto;
+}
+.video-steps li {
+  padding: 1rem;
+  margin: 0.5rem 0;
+  background: white;
+  border-radius: 10px;
+  border-left: 4px solid var(--jade);
+}
+
+/* Footer */
+.footer {
+  background: var(--ink);
+  color: var(--cream);
+  padding: 2rem;
+  text-align: center;
+}
+.footer a {
+  color: var(--jade-light);
+  text-decoration: none;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+  <nav class="nav">
+    <div class="logo">🏮 FlowChi</div>
+    <div class="nav-links">
+      <a href="#exercises">Exercises</a>
+      <a href="#benefits">Benefits</a>
+      <a href="#pricing">Pricing</a>
+      <button class="btn-upgrade" onclick="scrollToPrice()">Upgrade to Pro</button>
+    </div>
+  </nav>
+</header>
+
+<!-- Hero -->
+<section class="hero fade-in">
+  <h1>Master Tai Chi in<br/><span class="highlight">Just 7 Minutes a Day</span></h1>
+  <p>Build balance, reduce stress, and flow with ancient wisdom — no equipment needed, practice anywhere.</p>
+  <div class="hero-cta">
+    <button class="btn-primary" onclick="startFree()">Start Free Exercise</button>
+    <button class="btn-secondary" onclick="scrollToExercises()">View All Exercises</button>
+  </div>
+</section>
+
+<!-- Benefits -->
+<section class="benefits">
+  <div class="benefits-grid fade-in">
+    <div class="benefit-card">
+      <div class="benefit-icon">🧘</div>
+      <h3>Reduce Stress</h3>
+      <p>Calm your mind and release tension with gentle, flowing movements rooted in mindfulness.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">⚖️</div>
+      <h3>Improve Balance</h3>
+      <p>Strengthen stability and coordination with exercises perfect for all ages and fitness levels.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">🌿</div>
+      <h3>Boost Energy</h3>
+      <p>Revitalize your body with movements that enhance circulation and awaken your inner chi.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">😌</div>
+      <h3>Better Sleep</h3>
+      <p>Wind down naturally with evening routines designed to calm the nervous system.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Exercises -->
+<section class="exercises" id="exercises">
+  <h2 class="section-title">Beginner-Friendly Exercises</h2>
+  <div class="exercise-grid">
+    
+    <!-- Exercise 1 - FREE -->
+    <div class="exercise-card" onclick="playExercise('morning')">
+      <div class="exercise-thumb">
+        🌅
+        <span class="badge-free">FREE</span>
+      </div>
+      <div class="exercise-info">
+        <h3 class="exercise-title">Morning Awakening</h3>
+        <div class="exercise-meta">
+          <span>⏱ 7 minutes</span>
+          <span>📊 Beginner</span>
+        </div>
+        <p class="exercise-desc">Start your day with gentle movements that energize the body and clear the mind. Perfect for beginners.</p>
+      </div>
+    </div>
+
+    <!-- Exercise 2 - LOCKED -->
+    <div class="exercise-card" onclick="showUpgrade()">
+      <div class="exercise-thumb">
+        ☀️
+        <div class="lock-overlay">
+          🔒
+          <span class="lock-text">PRO</span>
+        </div>
+      </div>
+      <div class="exercise-info">
+        <h3 class="exercise-title">Midday Energy Boost</h3>
+        <div class="exercise-meta">
+          <span>⏱ 10 minutes</span>
+          <span>📊 Beginner</span>
+        </div>
+        <p class="exercise-desc">Recharge during lunch with standing movements that release shoulder tension and restore focus.</p>
+      </div>
+    </div>
+
+    <!-- Exercise 3 - LOCKED -->
+    <div class="exercise-card" onclick="showUpgrade()">
+      <div class="exercise-thumb">
+        🌙
+        <div class="lock-overlay">
+          🔒
+          <span class="lock-text">PRO</span>
+        </div>
+      </div>
+      <div class="exercise-info">
+        <h3 class="exercise-title">Evening Calm</h3>
+        <div class="exercise-meta">
+          <span>⏱ 12 minutes</span>
+          <span>📊 Beginner</span>
+        </div>
+        <p class="exercise-desc">Wind down with slow, meditative flows that prepare body and mind for restful sleep.</p>
+      </div>
+    </div>
+
+    <!-- Exercise 4 - LOCKED -->
+    <div class="exercise-card" onclick="showUpgrade()">
+      <div class="exercise-thumb">
+        🐉
+        <div class="lock-overlay">
+          🔒
+          <span class="lock-text">PRO</span>
+        </div>
+      </div>
+      <div class="exercise-info">
+        <h3 class="exercise-title">Five Animal Forms</h3>
+        <div class="exercise-meta">
+          <span>⏱ 15 minutes</span>
+          <span>📊 Intermediate</span>
+        </div>
+        <p class="exercise-desc">Channel the power of Tiger, Deer, Bear, Monkey, and Crane through flowing movements.</p>
+      </div>
+    </div>
+
+    <!-- Exercise 5 - LOCKED -->
+    <div class="exercise-card" onclick="showUpgrade()">
+      <div class="exercise-thumb">
+        🌊
+        <div class="lock-overlay">
+          🔒
+          <span class="lock-text">PRO</span>
+        </div>
+      </div>
+      <div class="exercise-info">
+        <h3 class="exercise-title">Silk Reeling Exercise</h3>
+        <div class="exercise-meta">
+          <span>⏱ 10 minutes</span>
+          <span>📊 Intermediate</span>
+        </div>
+        <p class="exercise-desc">Master the spiral movements that build internal power and joint flexibility.</p>
+      </div>
+    </div>
+
+    <!-- Exercise 6 - LOCKED -->
+    <div class="exercise-card" onclick="showUpgrade()">
+      <div class="exercise-thumb">
+        🕊
+        <div class="lock-overlay">
+          🔒
+          <span class="lock-text">PRO</span>
+        </div>
+      </div>
+      <div class="exercise-info">
+        <h3 class="exercise-title">White Crane Form</h3>
+        <div class="exercise-meta">
+          <span>⏱ 20 minutes</span>
+          <span>📊 Advanced</span>
+        </div>
+        <p class="exercise-desc">Learn the complete 66-move traditional White Crane form with detailed instruction.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Pricing -->
+<section class="pricing" id="pricing">
+  <h2 class="section-title" style="color: white;">Choose Your Path</h2>
+  <div class="pricing-grid">
+    
+    <div class="price-card">
+      <div class="plan-name">Free</div>
+      <div class="plan-price">$0<span>/forever</span></div>
+      <ul class="plan-features">
+        <li>1 Free Exercise (Morning Awakening)</li>
+        <li>Basic instructions & breathing guide</li>
+        <li>Practice at your own pace</li>
+        <li>Mobile & desktop access</li>
+      </ul>
+      <button class="btn-plan secondary" onclick="startFree()">Start Free</button>
+    </div>
+
+    <div class="price-card popular">
+      <div class="plan-name">Pro Monthly</div>
+      <div class="plan-price">$9.99<span>/month</span></div>
+      <ul class="plan-features">
+        <li>All 15+ guided exercises</li>
+        <li>Morning, midday & evening routines</li>
+        <li>Beginner to advanced levels</li>
+        <li>Progress tracking & reminders</li>
+        <li>Downloadable videos (offline)</li>
+        <li>New exercises added monthly</li>
+      </ul>
+      <button class="btn-plan primary" onclick="alert('🎉 Redirecting to payment... (In production, this would go to Stripe/PayPal)')">Upgrade Now</button>
+    </div>
+
+    <div class="price-card">
+      <div class="plan-name">Pro Yearly</div>
+      <div class="plan-price">$79.99<span>/year</span></div>
+      <ul class="plan-features">
+        <li>Everything in Pro Monthly</li>
+        <li>Save 33% ($40/year savings)</li>
+        <li>Priority support</li>
+        <li>Exclusive advanced forms</li>
+        <li>Live Q&A sessions</li>
+        <li>Lifetime updates</li>
+      </ul>
+      <button class="btn-plan primary" onclick="alert('🎉 Redirecting to payment... (In production, this would go to Stripe/PayPal)')">Best Value</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- Video Player Modal -->
+<div class="video-player" id="videoPlayer">
+  <div class="video-container">
+    <button class="close-video" onclick="closeVideo()">×</button>
+    <h2 style="font-family: 'Crimson Pro', serif; color: var(--jade); text-align: center;">Morning Awakening — 7 Minutes</h2>
+    <div class="video-content">
+      <h3>Follow These Movements:</h3>
+      <ul class="video-steps">
+        <li><strong>1. Standing Meditation (1 min)</strong><br/>Stand with feet shoulder-width, arms relaxed. Breathe deeply. Feel grounded.</li>
+        <li><strong>2. Cloud Hands (2 min)</strong><br/>Slowly shift weight side-to-side, arms flowing like clouds across your body.</li>
+        <li><strong>3. Parting the Wild Horse's Mane (2 min)</strong><br/>Step forward with one leg, push one arm forward, pull the other back. Alternate sides.</li>
+        <li><strong>4. Wave Hands Like Clouds (1.5 min)</strong><br/>Circle arms gently while rotating torso. Flow like water.</li>
+        <li><strong>5. Closing Form (30 sec)</strong><br/>Return to standing meditation. Lower arms slowly. Breathe.</li>
+      </ul>
+      <p style="margin-top: 2rem; color: var(--jade); font-style: italic;">💡 Remember: Move slowly, breathe naturally, focus inward. There's no rush.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <p>&copy; 2026 FlowChi. Made with 🏮 for mindful movement.</p>
+  <p><a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Contact</a></p>
+</footer>
+
+<script>
+function scrollToExercises() {
+  document.getElementById('exercises').scrollIntoView({ behavior: 'smooth' });
+}
+
+function scrollToPrice() {
+  document.getElementById('pricing').scrollIntoView({ behavior: 'smooth' });
+}
+
+function startFree() {
+  playExercise('morning');
+}
+
+function playExercise(type) {
+  if (type === 'morning') {
+    document.getElementById('videoPlayer').classList.add('active');
+  } else {
+    showUpgrade();
+  }
+}
+
+function closeVideo() {
+  document.getElementById('videoPlayer').classList.remove('active');
+}
+
+function showUpgrade() {
+  if (confirm('🔒 This exercise requires Pro membership.\n\nUpgrade now to unlock all 15+ exercises?\n\n✓ Full access: $9.99/month\n✓ Best value: $79.99/year (save 33%)')) {
+    scrollToPrice();
+  }
+}
+
+// Close video on Escape key
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeVideo();
+});
+
+// Fade in elements on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('fade-in');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.exercise-card, .benefit-card, .price-card').forEach(el => {
+  observer.observe(el);
+});
+</script>
+
+</body>
+</html>
